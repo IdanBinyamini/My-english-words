@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#243d68"><meta name="description" content="משחקי קריאה באנגלית לילדים – 100 מילות Sight Words">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>My English Words</title>
+<style>
+:root{--navy:#243d68;--blue:#4778bd;--mint:#2a9b78;--bg:#f3f6fb;--ink:#1c2940;--muted:#68758a;--line:#dfe6f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+.app{max-width:520px;margin:auto;min-height:100dvh;padding:14px 14px 28px}
+header{background:var(--navy);color:white;border-radius:22px;padding:20px 18px;margin-bottom:15px;box-shadow:0 7px 20px #243d6820}
+h1{font-size:25px;margin:0 0 4px;direction:ltr;text-align:left}header p{margin:0;color:#e4ebf7}
+.stats{display:flex;justify-content:space-between;margin-top:17px;gap:8px}.stat strong{display:block;font-size:24px}.stat span{font-size:12px;color:#d8e2f2}
+nav{display:flex;gap:7px;margin:12px 0 15px}nav button{flex:1;padding:11px 5px;border:1px solid var(--line);background:white;border-radius:13px;color:var(--ink);font-weight:700;font-size:13px}
+nav button.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 4px 16px #172b4a0a}
+.eyebrow{font-size:12px;color:var(--muted);font-weight:700}.word{font-size:62px;font-weight:800;direction:ltr;text-align:center;margin:20px 0 5px;color:var(--navy)}
+.meaning{font-size:22px;text-align:center;min-height:34px}.hint{text-align:center;color:var(--muted);font-size:14px;margin:12px 0}
+button{cursor:pointer;font:inherit}.btn{border:0;border-radius:14px;padding:13px 15px;font-weight:750;background:var(--navy);color:white;width:100%;margin-top:9px}.btn.secondary{background:#edf2f9;color:var(--navy)}.btn.green{background:var(--mint)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:9px}.row>*{flex:1}.progress{height:9px;background:#e8edf5;border-radius:20px;overflow:hidden;margin:8px 0 16px}.progress>div{height:100%;background:var(--mint);width:0}
+.section-title{font-size:19px;font-weight:800;margin:4px 0 12px}.choices{display:grid;gap:9px;margin-top:14px}.choice{padding:13px;border:2px solid var(--line);background:white;border-radius:13px;font-size:21px;font-weight:750;direction:ltr}.choice.selected{border-color:var(--blue);background:#eef5ff}.choice.correct{border-color:var(--mint);background:#eaf8f2}.choice.wrong{border-color:#d65c5c;background:#fff0f0}
+.small{font-size:12px;color:var(--muted)}.tag{display:inline-block;background:#edf2f9;color:var(--navy);padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.word-chip{padding:10px 3px;border:1px solid var(--line);background:white;border-radius:10px;direction:ltr;font-weight:700}.word-chip.done{background:#eaf8f2;border-color:#a8ddc9;color:#176e54}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:18px 0 0}
+.timer{font-size:25px;font-weight:800;direction:ltr;text-align:center;color:var(--navy);margin:6px}
+@media(min-width:520px){.app{padding-top:24px}}
+</style></head>
+<body><main class="app">
+<header><h1>My English Words ⭐</h1><p>לומדים לקרוא באנגלית – צעד קטן בכל יום</p>
+<div class="stats"><div class="stat"><strong id="knownCount">0</strong><span>מילים שהכרתי</span></div><div class="stat"><strong id="streak">0</strong><span>ימי תרגול</span></div><div class="stat"><strong id="stars">0 ⭐</strong><span>כוכבים</span></div></div></header>
+<div class="eyebrow">ההתקדמות שלך</div><div class="progress"><div id="progressBar"></div></div>
+<nav><button class="active" data-tab="learn">לומדים</button><button data-tab="game">משחק</button><button data-tab="words">המילים שלי</button></nav>
+<section id="learn" class="panel">
+<div class="eyebrow" id="learnCount">כרטיסייה 1 מתוך 100</div><div class="word" id="word">the</div><div class="meaning" id="meaning">לחצי כדי לגלות את הפירוש</div>
+<p class="hint" id="learnHint">נסי לקרוא את המילה באנגלית בקול.</p>
+<button class="btn secondary" id="speak">🔊 השמיעי את המילה</button>
+<button class="btn secondary" id="reveal">הצגת הפירוש בעברית</button>
+<div class="row"><button class="btn green" id="known">ידעתי! ⭐</button><button class="btn secondary" id="again">לתרגל שוב</button></div>
+<div class="row"><button class="btn secondary" id="prev">הקודמת</button><button class="btn secondary" id="next">הבאה ←</button></div>
+</section>
+<section id="game" class="panel" hidden>
+<div class="eyebrow">משחק זיהוי מילים</div><div class="section-title">איזו מילה מתאימה לפירוש?</div>
+<div class="meaning" id="gameMeaning">של</div><div class="choices" id="choices"></div>
+<p class="hint" id="feedback">בחרי תשובה ואז בדקי את עצמך.</p>
+<button class="btn" id="check" disabled>בדיקת תשובה</button><button class="btn secondary" id="nextGame">שאלה הבאה</button>
+</section>
+<section id="words" class="panel" hidden>
+<div class="section-title">100 המילים שלנו</div><p class="small">לחצי על מילה כדי לתרגל אותה. ירוק = סומנה כידועה.</p><div class="grid" id="wordGrid"></div>
+</section>
+<section class="panel" style="margin-top:13px">
+<div class="section-title">⏱️ זמן התרגול היומי</div><div class="timer" id="timer">10:00</div><p class="hint">עשר דקות של למידה בכל יום – את יכולה לעשות את זה!</p><button class="btn secondary" id="timerBtn">התחלת תרגול של 10 דקות</button>
+</section>
+<footer>ההתקדמות נשמרת במכשיר הזה. מומלץ לתרגל יחד עם מבוגר.</footer>
+</main>
+<script>
+const words = [{"word": "the", "he": "ה׳ הידיעה (ה)"}, {"word": "of", "he": "של"}, {"word": "and", "he": "ו־ / וגם"}, {"word": "a", "he": "אחד / איזשהו"}, {"word": "to", "he": "אל / ל־"}, {"word": "in", "he": "בתוך / ב־"}, {"word": "is", "he": "הוא / היא / זה"}, {"word": "you", "he": "אתה / את / אתם"}, {"word": "that", "he": "זה / ההוא"}, {"word": "it", "he": "זה"}, {"word": "he", "he": "הוא"}, {"word": "was", "he": "היה"}, {"word": "for", "he": "עבור / בשביל"}, {"word": "on", "he": "על"}, {"word": "are", "he": "הם / את / אתה (צורת be)"}, {"word": "as", "he": "כמו / בתור"}, {"word": "with", "he": "עם"}, {"word": "his", "he": "שלו"}, {"word": "they", "he": "הם / הן"}, {"word": "I", "he": "אני"}, {"word": "at", "he": "ב־ / אצל"}, {"word": "be", "he": "להיות"}, {"word": "this", "he": "זה / הזאת"}, {"word": "have", "he": "יש / להחזיק"}, {"word": "from", "he": "מ־ / מתוך"}, {"word": "or", "he": "או"}, {"word": "one", "he": "אחד"}, {"word": "had", "he": "היה לו / הייתה לו"}, {"word": "by", "he": "על ידי / ליד"}, {"word": "words", "he": "מילים"}, {"word": "but", "he": "אבל"}, {"word": "not", "he": "לא"}, {"word": "what", "he": "מה"}, {"word": "all", "he": "הכול / כל"}, {"word": "were", "he": "היו"}, {"word": "we", "he": "אנחנו"}, {"word": "when", "he": "מתי / כאשר"}, {"word": "your", "he": "שלך"}, {"word": "can", "he": "יכול / יכולה"}, {"word": "said", "he": "אמר / אמרה"}, {"word": "there", "he": "שם"}, {"word": "use", "he": "להשתמש"}, {"word": "an", "he": "אחד / אחת (לפני צליל תנועה)"}, {"word": "each", "he": "כל אחד / כל אחת"}, {"word": "which", "he": "איזה / אשר"}, {"word": "she", "he": "היא"}, {"word": "do", "he": "לעשות"}, {"word": "how", "he": "איך / כיצד"}, {"word": "their", "he": "שלהם / שלהן"}, {"word": "if", "he": "אם"}, {"word": "will", "he": "יהיה / יעשה בעתיד"}, {"word": "up", "he": "למעלה"}, {"word": "other", "he": "אחר"}, {"word": "about", "he": "על / אודות"}, {"word": "out", "he": "בחוץ"}, {"word": "many", "he": "הרבה / רבים"}, {"word": "then", "he": "אז / לאחר מכן"}, {"word": "them", "he": "אותם / אותן"}, {"word": "these", "he": "אלה"}, {"word": "so", "he": "אז / לכן / כל כך"}, {"word": "some", "he": "כמה / קצת"}, {"word": "her", "he": "שלה / אותה"}, {"word": "would", "he": "היה (צורת תנאי)"}, {"word": "make", "he": "לעשות / להכין"}, {"word": "like", "he": "לאהוב / כמו"}, {"word": "him", "he": "אותו / לו"}, {"word": "into", "he": "לתוך"}, {"word": "time", "he": "זמן"}, {"word": "has", "he": "יש לו / יש לה"}, {"word": "look", "he": "להסתכל"}, {"word": "two", "he": "שתיים / שניים"}, {"word": "more", "he": "עוד / יותר"}, {"word": "write", "he": "לכתוב"}, {"word": "go", "he": "ללכת"}, {"word": "see", "he": "לראות"}, {"word": "number", "he": "מספר"}, {"word": "no", "he": "לא"}, {"word": "way", "he": "דרך"}, {"word": "could", "he": "יכול היה / יכלה"}, {"word": "people", "he": "אנשים"}, {"word": "my", "he": "שלי"}, {"word": "than", "he": "מאשר"}, {"word": "first", "he": "ראשון / ראשונה"}, {"word": "water", "he": "מים"}, {"word": "been", "he": "היה / הייתה (צורת have)"}, {"word": "called", "he": "נקרא / קראו לו"}, {"word": "who", "he": "מי"}, {"word": "am", "he": "אני (צורת be)"}, {"word": "its", "he": "שלו / שלה (של דבר או חיה)"}, {"word": "now", "he": "עכשיו"}, {"word": "find", "he": "למצוא"}, {"word": "long", "he": "ארוך / הרבה זמן"}, {"word": "down", "he": "למטה"}, {"word": "day", "he": "יום"}, {"word": "did", "he": "עשה / עשתה"}, {"word": "get", "he": "לקבל / להשיג"}, {"word": "come", "he": "לבוא"}, {"word": "made", "he": "עשה / הכין"}, {"word": "may", "he": "עשוי / אולי"}, {"word": "part", "he": "חלק"}];
+const $=id=>document.getElementById(id);
+let state=JSON.parse(localStorage.getItem('mew-state')||'{}');
+state.known=state.known||[];state.stars=state.stars||0;state.index=state.index||0;state.days=state.days||[];state.missed=state.missed||[];
+let revealed=false, selected=-1, currentOptions=[], answered=false, remaining=600, timerHandle=null;
+function save(){localStorage.setItem('mew-state',JSON.stringify(state));renderStats()}
+function renderStats(){$('knownCount').textContent=state.known.length;$('stars').textContent=state.stars+' ⭐';$('streak').textContent=state.days.length;$('progressBar').style.width=(state.known.length)+'%';}
+function speak(text){if(!('speechSynthesis'in window)){alert('הדפדפן הזה אינו תומך בהשמעת קול.');return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.lang='en-US';u.rate=.78;let vs=speechSynthesis.getVoices();let v=vs.find(x=>x.lang==='en-US')||vs.find(x=>x.lang.startsWith('en'));if(v)u.voice=v;speechSynthesis.speak(u)}
+function renderLearn(){let w=words[state.index];$('word').textContent=w.word;$('meaning').textContent=revealed?w.he:'לחצי כדי לגלות את הפירוש';$('learnCount').textContent=`מילה ${state.index+1} מתוך 100`;$('learnHint').textContent=revealed?'קראי שוב את המילה באנגלית.':'נסי לקרוא את המילה באנגלית בקול.';$('reveal').textContent=revealed?'הסתרת הפירוש':'הצגת הפירוש בעברית';}
+function goIndex(i){state.index=(i+100)%100;revealed=false;renderLearn();save()}
+$('speak').onclick=()=>speak(words[state.index].word);$('reveal').onclick=()=>{revealed=!revealed;renderLearn()};
+$('known').onclick=()=>{let i=state.index;if(!state.known.includes(i)){state.known.push(i);state.stars++;}save();goIndex((i+1)%100)};
+$('again').onclick=()=>{if(!state.missed.includes(state.index))state.missed.push(state.index);save();goIndex((state.index+1)%100)};
+$('prev').onclick=()=>goIndex(state.index-1);$('next').onclick=()=>goIndex(state.index+1);
+function makeGame(){selected=-1;answered=false;$('check').disabled=true;$('feedback').textContent='בחרי תשובה ואז בדקי את עצמך.';let answer=Math.floor(Math.random()*100);let pool=[answer];while(pool.length<4){let n=Math.floor(Math.random()*100);if(!pool.includes(n))pool.push(n)}pool.sort(()=>Math.random()-.5);currentOptions=pool;$('gameMeaning').textContent=words[answer].he;$('choices').innerHTML='';pool.forEach((n,i)=>{let b=document.createElement('button');b.className='choice';b.textContent=words[n].word;b.onclick=()=>{if(answered)return;selected=i;[...$('choices').children].forEach(x=>x.classList.remove('selected'));b.classList.add('selected');$('check').disabled=false};$('choices').appendChild(b)});makeGame.answer=answer}
+$('check').onclick=()=>{if(selected<0||answered)return;answered=true;let correct=currentOptions[selected]===makeGame.answer;[...$('choices').children].forEach((b,i)=>{if(currentOptions[i]===makeGame.answer)b.classList.add('correct');else if(i===selected)b.classList.add('wrong')});if(correct){$('feedback').textContent='כל הכבוד! תשובה נכונה! ⭐';state.stars++;let n=makeGame.answer;if(!state.known.includes(n))state.known.push(n)}else{$('feedback').textContent='כמעט! התשובה הנכונה היא '+words[makeGame.answer].word;let n=makeGame.answer;if(!state.missed.includes(n))state.missed.push(n)}save();$('check').disabled=true};
+$('nextGame').onclick=makeGame;
+function renderGrid(){$('wordGrid').innerHTML='';words.forEach((w,i)=>{let b=document.createElement('button');b.className='word-chip'+(state.known.includes(i)?' done':'');b.textContent=w.word;b.onclick=()=>{goIndex(i);showTab('learn')};$('wordGrid').appendChild(b)})}
+function showTab(tab){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['learn','game','words'].forEach(t=>$(t).hidden=t!==tab);if(tab==='words')renderGrid()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+function timerDisplay(){$('timer').textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`}
+$('timerBtn').onclick=()=>{if(timerHandle){clearInterval(timerHandle);timerHandle=null;$('timerBtn').textContent='המשיכי בתרגול';return}if(remaining===0)remaining=600;$('timerBtn').textContent='השהיית התרגול';timerHandle=setInterval(()=>{remaining--;timerDisplay();if(remaining<=0){clearInterval(timerHandle);timerHandle=null;$('timerBtn').textContent='התחלת תרגול של 10 דקות';let today=new Date().toISOString().slice(0,10);if(!state.days.includes(today))state.days.push(today);save();alert('כל הכבוד! סיימת 10 דקות של תרגול! 🌟')}},1000)};
+renderStats();renderLearn();makeGame();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
